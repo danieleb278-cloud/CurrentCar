@@ -60,7 +60,7 @@ Core relationships connect a manufacturer to its models, a model to trims, and a
 
 The schema is broader than the UI. The running pages query the manufacturer/model/trim, price, battery/connector, vehicle-color, and available-listing data. The customer, search-preference, saved-listing, seller-detail, and condition-specific vehicle tables document the integrated database design; the current Flask app does not provide screens or workflows for those areas.
 
-An integrated ERD was not present in the supplied project files. See [docs/README.md](docs/README.md) for supplemental materials that still need to be added.
+The [editable integrated ERD](docs/CurrentCar_Integrated_ERD.drawio) is included in `docs/`. Its table and field labels contain a few spelling and naming differences from the executable schema; use [`database.sql`](database.sql) as the source of truth for the implemented schema.
 
 ## Application screenshots
 
@@ -163,12 +163,12 @@ Please replace these notes with the team’s verified individual contributions b
 - Implement customer preferences and saved-listing workflows from the proposed schema.
 - Add seller and new/used vehicle detail views.
 - Add additional shopper filters and vehicle comparisons.
-- Validate the database design with a supplied integrated ERD and project report.
+- Reconcile the ERD labels with the executable schema and document design decisions in a final project report.
 - Consider a live data source only with appropriate licensing, privacy, and data-quality controls.
 
 ## Supplemental project materials
 
-See the [supplemental documentation index](docs/README.md). No Application Setup Guide PDF, integrated ERD, Final Project Report, or Final Presentation was present in the supplied workspace; add the approved files to `docs/` when available. Do not include private survey respondent information.
+See the [supplemental documentation index](docs/README.md) for the [Application Setup Guide](docs/CurrentCar_Setup_Guide.pdf) and editable [integrated ERD](docs/CurrentCar_Integrated_ERD.drawio). The Final Project Report and Final Presentation were not supplied. Do not include private survey respondent information.
 
 ## License
 
