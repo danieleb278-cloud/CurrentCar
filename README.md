@@ -89,7 +89,7 @@ The screenshots below show the supplied prototype using its sample data.
 
 ### 1. Create and seed the database
 
-Extract the ZIP and open the **CurrentCar** folder. In MySQL Workbench, connect to your local MySQL server with an administrator account. Open [`database.sql`](database.sql) and run the whole file. It creates a database called `currentcar_demo` and loads its sample rows. Run this against a fresh database; the script is not designed to be rerun over an existing `currentcar_demo` schema.
+Extract the ZIP and open the extracted repository folder (for example, **CurrentCar-main** for the GitHub `main` branch archive). In MySQL Workbench, connect to your local MySQL server with an administrator account. Open [`database.sql`](database.sql) and run the whole file. It creates a database called `currentcar_demo` and loads its sample rows. Run this against a fresh database; the script is not designed to be rerun over an existing `currentcar_demo` schema.
 
 ### 2. Create the read-only application account
 
