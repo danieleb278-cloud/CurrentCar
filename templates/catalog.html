@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Model catalog{% endblock %}
+{% block content %}
+<header class="hero">
+  <h1>Explore electric vehicles</h1>
+  <p>Browse models by brand and compare trim prices, range, and charging.</p>
+  <a class="button button-light" href="{{ url_for('listings') }}">Search available EVs <span aria-hidden="true">↗</span></a>
+</header>
+
+<section class="catalog" aria-labelledby="catalog-heading">
+  <div class="section-heading">
+    <h2 id="catalog-heading">{{ active_brand.Manufacturer_Name if active_brand else "Model catalog" }}</h2>
+    <span class="result-count">{{ models|length }} {{ "model" if models|length == 1 else "models" }}</span>
+  </div>
+  <nav class="brand-filters" aria-label="Filter models by brand">
+    <a href="{{ url_for('catalog') }}"{% if not active_brand %} aria-current="page"{% endif %}>All brands</a>
+    {% for brand in brands %}
+      <a href="{{ url_for('catalog', brand_id=brand.Manufacturer_ID) }}"{% if active_brand and active_brand.Manufacturer_ID == brand.Manufacturer_ID %} aria-current="page"{% endif %}>{{ brand.Manufacturer_Name }}</a>
+    {% endfor %}
+  </nav>
+  {% if models %}
+    <div class="model-grid">
+      {% for model in models %}
+        <article class="model-card">
+          <div class="model-card-header">
+            <p class="brand-name">{{ model.Manufacturer_Name }}</p>
+            <h3><a href="{{ url_for('model_detail', model_id=model.Model_ID) }}">{{ model.Model_Name }}</a></h3>
+            <p class="model-meta">{{ model.Model_Year }}{% if model.Body_Type %} <span aria-hidden="true">·</span> {{ model.Body_Type }}{% endif %}</p>
+          </div>
+          <div class="model-card-footer">
+            <span class="card-range">{% if model.Max_Range is not none %}Up to <strong>{{ model.Max_Range|quantity }} mi</strong>{% else %}Range unavailable{% endif %}</span>
+            <a href="{{ url_for('model_detail', model_id=model.Model_ID) }}" aria-label="View details for {{ model.Model_Name }}">Details <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty">No models are recorded for this brand.</p>
+  {% endif %}
+</section>
+{% endblock %}

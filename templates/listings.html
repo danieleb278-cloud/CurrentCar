@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Search listings{% endblock %}
+{% block content %}
+<header class="hero hero-compact">
+  <h1>Search EV listings</h1>
+  <p>Find available vehicles by asking price and combined driving range.</p>
+</header>
+
+<section class="filters" aria-labelledby="filters-heading">
+  <div class="section-heading">
+    <h2 id="filters-heading">Search filters</h2>
+    <a href="{{ url_for('listings', max_price=40000, min_range=250) }}">Try $40,000 and 250 mi <span aria-hidden="true">→</span></a>
+  </div>
+  <form action="{{ url_for('listings') }}" method="get">
+    <div class="field">
+      <label for="max_price">Maximum price ($)</label>
+      <input type="number" min="0" max="99999999.99" step="0.01" id="max_price" name="max_price" placeholder="Any price" value="{{ inputs.max_price }}">
+    </div>
+    <div class="field">
+      <label for="min_range">Minimum range (mi)</label>
+      <input type="number" min="0" max="99999999.99" step="0.01" id="min_range" name="min_range" placeholder="Any range" value="{{ inputs.min_range }}">
+    </div>
+    <button class="button" type="submit">Search listings</button>
+    <a href="{{ url_for('listings') }}">Clear filters</a>
+  </form>
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+</section>
+
+{% if not error %}
+<section aria-labelledby="results-heading">
+  <div class="section-heading">
+    <h2 id="results-heading">Available vehicles</h2>
+    <span class="result-count">{{ listings|length }} {{ "listing" if listings|length == 1 else "listings" }}</span>
+  </div>
+  {% if listings %}
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Available vehicle listings">
+      <table>
+        <thead><tr><th scope="col">Vehicle</th><th scope="col">Condition</th><th scope="col" class="numeric">Asking price ↑</th><th scope="col" class="numeric">Combined range</th><th scope="col">Location</th></tr></thead>
+        <tbody>
+          {% for row in listings %}
+            <tr>
+              <th scope="row"><a href="{{ url_for('model_detail', model_id=row.Model_ID) }}">{{ row.Model_Year }} {{ row.Manufacturer_Name }} {{ row.Model_Name }}</a><span class="table-subtitle">{{ row.Trim_Name }}</span></th>
+              <td>{{ row.Vehicle_Condition }}</td>
+              <td class="numeric">{{ row.Asking_Price|dollars }}</td>
+              <td class="numeric">{{ row.Combined_Range_Estimate|quantity }} mi</td>
+              <td>{{ row.Listing_Location }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="empty">No available vehicles match these filters. Try a higher budget or a lower minimum range.</p>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}

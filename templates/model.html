@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}{{ model.Model_Name }}{% endblock %}
+{% block content %}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="{{ url_for('catalog') }}">Model catalog</a>
+  <span aria-hidden="true">/</span>
+  <a href="{{ url_for('catalog', brand_id=model.Manufacturer_ID) }}">{{ model.Manufacturer_Name }}</a>
+</nav>
+<header class="hero hero-compact">
+  <p class="model-kicker">{{ model.Manufacturer_Name }}</p>
+  <h1>{{ model.Model_Name }}</h1>
+  <p>{{ model.Model_Year }}{% if model.Body_Type %} <span aria-hidden="true">·</span> {{ model.Body_Type }}{% endif %}</p>
+</header>
+
+<nav class="detail-tabs" aria-label="Model details">
+  <a href="{{ url_for('model_detail', model_id=model.Model_ID) }}"{% if not exterior %} aria-current="page"{% endif %}>Trims &amp; pricing</a>
+  <a href="{{ url_for('model_exterior', model_id=model.Model_ID) }}"{% if exterior %} aria-current="page"{% endif %}>Exterior colors</a>
+  <a href="#charging">Battery &amp; charging</a>
+</nav>
+
+{% if exterior %}
+<section class="detail-section" aria-labelledby="colors-heading">
+  <h2 id="colors-heading">Exterior colors</h2>
+  <p class="supporting">Colors recorded for this model in the group’s sample inventory.</p>
+  {% if colors %}
+    <ul class="color-list">
+      {% for row in colors %}
+        <li><span class="swatch {{ row.Exterior_Color|lower }}" aria-hidden="true"></span>{{ row.Exterior_Color }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="empty">No exterior colors have been recorded for this model.</p>
+  {% endif %}
+</section>
+{% else %}
+<section class="detail-section" aria-labelledby="trims-heading">
+  <h2 id="trims-heading">Trims &amp; pricing</h2>
+  {% if trims %}
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Trim prices">
+      <table>
+        <thead><tr><th scope="col">Trim</th><th scope="col">Drivetrain</th><th scope="col" class="numeric">Combined range</th><th scope="col" class="numeric">Current MSRP</th></tr></thead>
+        <tbody>
+          {% for trim in trims %}
+            <tr>
+              <th scope="row">{{ trim.Trim_Name }}</th>
+              <td>{{ trim.Drivetrain or "Unavailable" }}</td>
+              <td class="numeric">{{ trim.Combined_Range_Estimate|quantity }} mi</td>
+              <td class="numeric">{{ trim.MSRP|dollars }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="empty">No trims have been recorded for this model.</p>
+  {% endif %}
+</section>
+{% endif %}
+
+<section class="detail-section" id="charging" aria-labelledby="charging-heading">
+  <h2 id="charging-heading">Battery &amp; charging</h2>
+  {% if charging %}
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Battery and charging details">
+      <table>
+        <thead><tr><th scope="col">Trim</th><th scope="col">Battery</th><th scope="col" class="numeric">Capacity</th><th scope="col" class="numeric">Max AC</th><th scope="col" class="numeric">Max DC</th><th scope="col">Connectors</th></tr></thead>
+        <tbody>
+          {% for row in charging %}
+            <tr>
+              <th scope="row">{{ row.Trim_Name }}</th>
+              <td>{{ row.Battery_Name }}</td>
+              <td class="numeric">{{ row.Capacity_kWh|quantity }} kWh</td>
+              <td class="numeric">{{ row.Max_AC_Charging_kW|quantity }} kW</td>
+              <td class="numeric">{{ row.Max_DC_Charging_kW|quantity }} kW</td>
+              <td>{{ row.Connectors or "Unavailable" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="empty">No charging specifications have been recorded for this model.</p>
+  {% endif %}
+</section>
+{% endblock %}

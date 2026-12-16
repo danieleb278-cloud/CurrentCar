@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} · CurrentCar</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='currentcar.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="{{ url_for('catalog') }}"><span class="logo-mark" aria-hidden="true"></span>CurrentCar</a>
+      <nav aria-label="Main navigation">
+        <a href="{{ url_for('catalog') }}"{% if request.endpoint in ('catalog', 'model_detail', 'model_exterior') %} aria-current="page"{% endif %}>Model catalog</a>
+        <a href="{{ url_for('listings') }}"{% if request.endpoint == 'listings' %} aria-current="page"{% endif %}>Search listings</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container site-content" id="content">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>CurrentCar · Driven by Data</span>
+      <span>Group 5 class project · Sample vehicle data</span>
+    </div>
+  </footer>
+</body>
+</html>
