@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/CurrentCar_Logo.gif" alt="CurrentCar — Find the EV that fits your life" width="520">
+</p>
+
 # CurrentCar
 
 ## Find the EV That Fits Your Life.
@@ -62,6 +66,10 @@ The schema is broader than the UI. The running pages query the manufacturer/mode
 
 The [editable integrated ERD](docs/CurrentCar_Integrated_ERD.drawio) is included in `docs/`. Its table and field labels contain a few spelling and naming differences from the executable schema; use [`database.sql`](database.sql) as the source of truth for the implemented schema.
 
+<p align="center">
+  <img src="docs/CurrentCar_Integrated_ERD.png" alt="Integrated CurrentCar ERD showing the four connected database areas" width="100%">
+</p>
+
 ## Application screenshots
 
 The screenshots below show the supplied prototype using its sample data.
@@ -78,7 +86,11 @@ The screenshots below show the supplied prototype using its sample data.
 | --- |
 | ![Sample listings matching a $40,000 budget and 250-mile minimum range](screenshots/05-budget-and-range-search.png) |
 
-## Run locally on Windows
+## Short demo
+
+[Watch the 27-second application demo](docs/CurrentCar_Demo.mp4). It shows the sample listing search and model details; it is a local prototype, not a live marketplace.
+
+## Quick Start (Windows)
 
 ### Prerequisites
 
@@ -151,12 +163,12 @@ Then go to **Search listings** and enter **40000** for maximum price and **250**
 
 | Contributor | Individual contribution |
 | --- | --- |
-| Danielle Bosworth | Not documented in the supplied project files; add verified contribution details. |
-| Emily Avila | Not documented in the supplied project files; add verified contribution details. |
-| David Broderick | Not documented in the supplied project files; add verified contribution details. |
-| Jessica Clark | Not documented in the supplied project files; add verified contribution details. |
+| Danielle Bosworth | Organized and formatted the final report, bringing the individual submissions together with consistent formatting and continuity. |
+| Emily Avila | Set up and tested the database application on macOS, checked catalog/filter/detail behavior and SQL results, and contributed application screenshots and explanations. |
+| David Broderick | Built the Flask application using the group’s MySQL database and contributed the application source, sample database, setup instructions, and screenshots. |
+| Jessica Clark | Summarized the work from the earlier project parts in the final report. |
 
-Please replace these notes with the team’s verified individual contributions before treating the README as a complete contribution record.
+These summaries reflect the team’s documented contributions in the [Final Project Report](docs/CurrentCar_Final_Project_Report.docx).
 
 ## Future development opportunities
 
@@ -168,7 +180,7 @@ Please replace these notes with the team’s verified individual contributions b
 
 ## Supplemental project materials
 
-See the [supplemental documentation index](docs/README.md) for the [Application Setup Guide](docs/CurrentCar_Setup_Guide.pdf) and editable [integrated ERD](docs/CurrentCar_Integrated_ERD.drawio). The Final Project Report and Final Presentation were not supplied. Do not include private survey respondent information.
+See the [supplemental documentation index](docs/README.md) for the [Application Setup Guide](docs/CurrentCar_Setup_Guide.pdf), [Final Project Report](docs/CurrentCar_Final_Project_Report.docx), [integrated ERD](docs/CurrentCar_Integrated_ERD.drawio) and its [PNG preview](docs/CurrentCar_Integrated_ERD.png), and [application demo](docs/CurrentCar_Demo.mp4). The Final Presentation is not yet available and can be added when finished. Do not include private survey respondent information.
 
 ## License
 
